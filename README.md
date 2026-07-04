@@ -2,14 +2,7 @@
 
 App de gestión de tareas hecha con Ionic + Angular, standalone components, pensada para correr tanto en navegador como empaquetada en Android con Capacitor.
 
-## Requisitos
-
-- Node 20 LTS o superior (probado con Node 24.15.0)
-- npm 10+
-- Angular CLI 20.x (`@angular/cli` ya viene como devDependency, no hace falta instalarlo global, pero si quieren correr `ng` directo: `npm i -g @angular/cli`)
-- Ionic: no se usa la CLI de Ionic para nada del día a día, los scripts corren con `ng` directamente. Si van a compilar para Android necesitan Android Studio + JDK 17 (compileSdk 36, minSdk 24, ver `android/variables.gradle`).
-
-Versiones puntuales usadas en el proyecto: Angular 20.3.25, Ionic Angular 8.x, Capacitor 8.4.1.
+Versiones puntuales usadas en el proyecto: Angular 20.3.25, Ionic Angular 8.0.0, Capacitor 8.4.1.
 
 ## Instalación y ejecución local
 
@@ -24,7 +17,7 @@ El `postinstall` copia el wasm de `sql.js` (`node_modules/sql.js/dist/sql-wasm.w
 npm run copy:wasm
 ```
 
-En web la base de datos corre sobre `jeep-sqlite` (un web component que envuelve sql.js), por eso ese archivo wasm tiene que estar en assets sí o sí, si no la app no crea la conexión a la BD y se queda pegada en el loader.
+En web la base de datos usa `jeep-sqlite` (un web component que envuelve sql.js), por eso el archivo wasm se pega en assests con el script, si no la app no crea la conexión a la BD.
 
 Para ejecutar en Android:
 
