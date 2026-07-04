@@ -1,0 +1,40 @@
+<ion-content fixed-slot-placement="before">
+  <ion-refresher slot="fixed" (ionRefresh)="getTasks($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <ion-searchbar
+    (ionInput)="searchTasks($event)"
+    placeholder="Buscar tareas..."
+    search-icon="search-circle"
+    debounce="300"
+  ></ion-searchbar>
+
+  <ion-item>
+    <ion-select
+      (ionChange)="changeStatus($event)"
+      label="Seleccionar estado"
+      label-placement="floating"
+      aria-label="status"
+      value="All"
+    >
+      @for (status of statusesFilter; track status.id) {
+        <ion-select-option [value]="status.id">
+          {{ status.label }}
+        </ion-select-option>
+      }
+    </ion-select>
+  </ion-item>
+
+  <app-list-tasks
+    (eventRefresh)="getTasks()"
+    [loading]="loading()"
+    [(tasks)]="tasks"
+  ></app-list-tasks>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button (click)="openModalCreateTask()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

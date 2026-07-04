@@ -1,0 +1,117 @@
+<ion-list class="ion-padding-vertical">
+  @if (loading()) {
+    @for (item of createArrayByNumber(5); track $index) {
+      <ion-item-sliding>
+        <ion-item>
+          <div>
+            <h5>
+              <ion-skeleton-text
+                [animated]="true"
+                style="width: 100px"
+              ></ion-skeleton-text>
+            </h5>
+            <small>
+              <ion-skeleton-text
+                [animated]="true"
+                style="width: 200px"
+              ></ion-skeleton-text>
+            </small>
+            <br />
+            <small>
+              <ion-skeleton-text
+                [animated]="true"
+                style="width: 80%"
+              ></ion-skeleton-text>
+            </small>
+          </div>
+
+          <div slot="end">
+            <ion-chip>
+              <ion-skeleton-text
+                [animated]="true"
+                style="width: 100%"
+              ></ion-skeleton-text>
+            </ion-chip>
+            <br />
+
+            <small>
+              <ion-skeleton-text
+                [animated]="true"
+                style="width: 50px"
+              ></ion-skeleton-text>
+            </small>
+          </div>
+        </ion-item>
+      </ion-item-sliding>
+    }
+  } @else if (!tasks().length) {
+    <app-empty-state
+      description="No se encontraron tareas, debes crear una o recargar"
+      (eventRefresh)="eventRefresh.emit()"
+      text="No hay tareas creadas"
+    ></app-empty-state>
+  } @else {
+    @for (task of tasks(); track task.id) {
+      @let status = STATUSES[task.status];
+
+      <ion-item-sliding>
+        @if (task.status === TASK_STATUSES.PENDING) {
+          <ion-item-options side="start">
+            <ion-item-option
+              (click)="openModalUpdateTask(task)"
+              color="warning"
+            >
+              Actualizar
+            </ion-item-option>
+          </ion-item-options>
+        }
+
+        <ion-item>
+          <div>
+            <h5>
+              <ion-text color="primary">
+                {{ task.title }}
+              </ion-text>
+            </h5>
+            <small>
+              <ion-text>{{ task.description }}</ion-text>
+            </small>
+            <br />
+            <small>
+              <ion-text color="secondary">
+                <strong>Creado por: </strong>
+                {{ task.createdBy }}
+              </ion-text>
+            </small>
+          </div>
+
+          <div slot="end">
+            <ion-chip
+              (click)="openChangeStatusActionSheet(task)"
+              [color]="status.color"
+            >
+              {{ status.name }}
+              <ion-icon name="chevron-down-outline"></ion-icon>
+            </ion-chip>
+            <br />
+
+            <small>
+              <ion-text>
+                {{ getTimeToExpire(task.dueDate) }}
+              </ion-text>
+            </small>
+          </div>
+        </ion-item>
+
+        <ion-item-options side="end">
+          <ion-item-option
+            (click)="openDeleteActionSheet(task.id)"
+            color="danger"
+          >
+            Eliminar
+          </ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
+    }
+  }
+</ion-list>

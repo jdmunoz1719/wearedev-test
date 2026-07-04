@@ -1,0 +1,10 @@
+<ion-content fixed-slot-placement="before">
+  <ion-searchbar
+    (ionInput)="searchTasks($event)"
+    placeholder="Buscar tareas..."
+    search-icon="search-circle"
+    debounce="300"
+  ></ion-searchbar>
+
+  <app-list-tasks [(tasks)]="tasks"></app-list-tasks>
+</ion-content>

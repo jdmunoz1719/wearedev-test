@@ -1,0 +1,13 @@
+<div class="container-empty-state">
+  <ion-icon name="alert-circle-outline" size="large"></ion-icon>
+  <h2>
+    <ion-text color="primart">{{ text() }}</ion-text>
+  </h2>
+
+  <p>
+    <ion-text>
+      {{ description() }}
+    </ion-text>
+  </p>
+  <ion-button (click)="eventRefresh.emit()">Recargar</ion-button>
+</div>

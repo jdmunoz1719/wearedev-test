@@ -1,0 +1,68 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ !!task?.id ? "Actualizar" : "Crear" }} tarea</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cancel()">Close</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding" [formGroup]="taskForm">
+  <ion-item class="ion-margin-bottom">
+    <ion-input
+      placeholder="Ingresa el titulo"
+      label-placement="floating"
+      formControlName="title"
+      [maxlength]="100"
+      label="Titulo"
+      fill="outline"
+      required
+    ></ion-input>
+  </ion-item>
+
+  <ion-item class="ion-margin-bottom">
+    <ion-textarea
+      [counterFormatter]="customCounterRemainingFormatter"
+      placeholder="Ingresa la descripcion"
+      formControlName="description"
+      label-placement="floating"
+      label="Descripcion"
+      [maxlength]="200"
+      fill="outline"
+      required
+    ></ion-textarea>
+  </ion-item>
+
+  <ion-item class="ion-margin-bottom">
+    <ion-input
+      placeholder="Ingresa el nombre del creador"
+      formControlName="createdBy"
+      label-placement="floating"
+      [maxlength]="100"
+      label="Creador"
+      fill="outline"
+    ></ion-input>
+  </ion-item>
+
+  <ion-item class="ion-margin-bottom">
+    <ion-label>Fecha de vencimiento</ion-label>
+    <ion-datetime-button datetime="datetime"></ion-datetime-button>
+
+    <ion-modal [keepContentsMounted]="true">
+      <ng-template>
+        <ion-datetime
+          [min]="minDate"
+          formControlName="dueDate"
+          id="datetime"
+        ></ion-datetime>
+      </ng-template>
+    </ion-modal>
+  </ion-item>
+
+  <ion-button
+    (click)="executeCreateOrUpdate()"
+    [disabled]="taskForm.invalid"
+    expand="block"
+  >
+    {{ !!task?.id ? "Actualizar" : "Crear" }}
+  </ion-button>
+</ion-content>

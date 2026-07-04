@@ -1,0 +1,26 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Lista de tareas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-segment (ionChange)="changeSegment($event)" value="all">
+  <ion-segment-button value="all" content-id="all">
+    <ion-label>Todas</ion-label>
+  </ion-segment-button>
+  <ion-segment-button value="nextToExpire" content-id="nextToExpire">
+    <ion-label>Proximas a vencer</ion-label>
+  </ion-segment-button>
+</ion-segment>
+
+<ion-segment-view [swipeGesture]="false">
+  @if(segmentedSelected() === 'all'){
+  <ion-segment-content id="all">
+    <app-all-tasks-segment></app-all-tasks-segment> </ion-segment-content
+  >}
+  <ion-segment-content id="nextToExpire">
+    @if(segmentedSelected() === 'nextToExpire'){
+    <app-tasks-next-to-expire-segment></app-tasks-next-to-expire-segment>
+    }
+  </ion-segment-content>
+</ion-segment-view>
